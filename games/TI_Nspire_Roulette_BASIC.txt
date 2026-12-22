@@ -1,0 +1,30 @@
+TI-NSPIRE CX / CX CAS - TEXT ROULETTE (TI-BASIC SOURCE)
+=========================================================
+This is source text, not a ready-made .tns document. Create a new Calculator
+document, add a Program named roulette, paste the program below, and run it.
+Uses a single-zero European wheel (0-36). No real money is involved.
+
+Define roulette()=
+Prgm
+  Local bet,pick,spin
+  Request "BET (1-100): ",bet
+  Request "PICK 0-36: ",pick
+  If bet<1 or bet>100 or pick<0 or pick>36 Then
+    Disp "INVALID INPUT"
+  Else
+    spin:=randInt(0,36)
+    Disp "WHEEL:",spin
+    If pick=spin Then
+      Disp "JACKPOT!"
+      Disp "TOTAL RETURN:",bet*36
+    Else
+      Disp "NO WIN THIS TIME"
+      Disp "TRY AGAIN"
+    EndIf
+  EndIf
+EndPrgm
+
+Notes:
+- This simple version bets on one exact number (35:1 profit plus stake).
+- The total return shown is 36 times the stake.
+- It is a toy program, not gambling software.
