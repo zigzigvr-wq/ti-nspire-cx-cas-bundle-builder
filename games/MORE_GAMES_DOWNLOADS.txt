@@ -29,3 +29,14 @@ NOTES
 - Ticalc.org is a third-party archive. Check each file's own README and author's terms.
 - A file being downloadable does not automatically grant permission to redistribute it in a public GitHub release.
 - This bundle targets TI-Nspire CX CAS OS 4.5.0.1180. Games may have their own Ndless, OS, or model requirements.
+
+
+MORE LEGITIMATE HOMEbrew / OPEN-SOURCE OPTIONS
+Game Boy homebrew hub (browse free independent GB games): https://hh.gbdev.io/
+Awesome GBDev homebrew directory: https://github.com/gbdev/awesome-gbdev
+µCity Advance (open-source GBA city builder; official project/release links): https://github.com/AntonioND/ucity-advance
+GameBrew GBA homebrew index (check each author's license and official download): https://www.gamebrew.org/List_of_GBA_homebrew_games
+GBAtemp homebrew games category (community uploads; verify each author's terms): https://gbatemp.net/download/categories/games.139/
+
+COMMERCIAL GAMES REQUESTED
+Grand Theft Auto: Advance and official Pokémon Game Boy / GBA titles are commercial copyrighted games. This bundle does not contain their ROMs and does not link to unauthorized ROM sites. If you own a cartridge, check the laws where you live and use a lawful personal-backup method; put only your own legally obtained backup in Personal_ROMs_You_Own. A game being playable in a GBA emulator does not make its ROM free to redistribute.
