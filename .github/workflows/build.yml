@@ -29,12 +29,21 @@ jobs:
         run: |
           curl -fL --retry 3 'https://github.com/andymcca/lr-gpsp-nspire/releases/download/v0.4.1/gpsp_libretro.tns' -o bundle/Emulators/_gpSP.tns
           curl -fL --retry 3 'https://github.com/AleFunky/geometry_dash_advance/releases/download/v0.9_beta/gd_adv.gba' -o bundle/Homebrew_Games/Geometry_Dash_Advance.gba.tns
-      - name: Download nDoom 2.4 and Doom shareware data
+      - name: Download nDoom 2.4 (best-effort TI-Planet mirror)
+        continue-on-error: true
         run: |
-          curl -fL --retry 3 'https://tiplanet.org/forum/modules/archives/download.php?id=3889' -o /tmp/ndoom.zip
-          unzip -q /tmp/ndoom.zip -d /tmp/ndoom
-          cp /tmp/ndoom/ndoom2/ndoom.tns bundle/Emulators/ndoom.tns
-          cp /tmp/ndoom/ndoom2/nspire_wad/doom1.wad.tns bundle/Homebrew_Games/doom1.wad.tns
+          if curl -fL --retry 2 --max-time 60 'https://tiplanet.org/modules/archives/download.php?id=3889' -o /tmp/ndoom.zip; then
+            unzip -q /tmp/ndoom.zip -d /tmp/ndoom
+            find /tmp/ndoom -iname 'ndoom.tns' -exec cp {} bundle/Emulators/ndoom.tns \;
+            find /tmp/ndoom -iname 'doom1.wad.tns' -exec cp {} bundle/Homebrew_Games/doom1.wad.tns \;
+          else
+            echo 'Download blocked by source host; nDoom binary not included. See Instructions for TI-Planet download.' > bundle/Emulators/ndoom_NOT_INCLUDED.txt
+          fi
+      - name: Download Freedoom open-source Doom data
+        run: |
+          curl -fL --retry 3 'https://github.com/freedoom/freedoom/releases/download/v0.13.0/freedoom-0.13.0.zip' -o /tmp/freedoom.zip
+          unzip -q /tmp/freedoom.zip -d /tmp/freedoom
+          find /tmp/freedoom -iname 'freedoom1.wad' -exec cp {} bundle/Homebrew_Games/freedoom1.wad.tns \;
       - name: Download licensed homebrew ROMs and test ROMs
         run: |
           base='https://raw.githubusercontent.com/mxmgorin/oxgbc/main/crates/web/assets'
@@ -74,14 +83,14 @@ jobs:
           HOW TO USE THE INCLUDED PROGRAMS
           Game Boy / Game Boy Color: install Ndless. The gbc4nspire v0.93 native program is available at https://tiplanet.org/forum/archives_voir.php?id=1649 (TI-Planet may block automated downloads; download gbc4nspire.tns manually if the Emulators folder says NOT_INCLUDED). Copy it and the .gb.tns/.gbc.tns game files to the calculator, open gbc4nspire.tns and select a ROM.
           GBA: copy _gpSP.tns and Geometry_Dash_Advance.gba.tns into the same calculator folder. Open _gpSP.tns and select the game. gpSP expects .gba.tns.
-          DOOM: copy ndoom.tns and doom1.wad.tns to the calculator. Open ndoom.tns and select the Doom IWAD. The WAD filename must end in .wad.tns. nDoom is a legacy CX-compatible port; its original notes mention Ndless 3, so newer-OS compatibility is not guaranteed.
+          DOOM: copy ndoom.tns (if included; otherwise download nDoom 2.4 from https://tiplanet.org/forum/archives_voir.php?id=3889) and freedoom1.wad.tns to the calculator. Open ndoom.tns and select freedoom1.wad.tns. The WAD filename must end in .wad.tns. nDoom is a legacy CX-compatible port; its original notes mention Ndless 3, so newer-OS compatibility is not guaranteed. Freedoom is an open-source Doom-compatible game-data set, not the commercial Doom IWAD.
           Keep original system extension then append .tns: .gb.tns, .gbc.tns, .gba.tns, .wad.tns. Do not rename all files blindly.
           EOF
           cat > bundle/Compatibility_Notes/COMPATIBILITY.txt <<'EOF'
           Confirmed: Ndless 4.5 release notes explicitly list OS 4.5.0.1180 support on CX and CX CAS.
           gbc4nspire v0.93: Game Boy / Game Boy Color emulator; expects .gb.tns and .gbc.tns ROM filenames; requires Ndless. If download fails, use TI-Planet page https://tiplanet.org/forum/archives_voir.php?id=1649 to manually obtain gbc4nspire.tns.
           gpSP v0.4.1: standalone GBA emulator for TI-Nspire CX, CX CAS and CX II family per upstream README. Expects .gba.tns. Geometry Dash Advance is a GBA demake, not the original mobile game.
-          nDoom 2.4: TI-Nspire Doom port; archive lists classic and CX support and requires Ndless 3. Older legacy software; OS 4.5.0.1180 compatibility is not guaranteed. Included data is Doom shareware doom1.wad.tns.
+          nDoom 2.4: TI-Nspire Doom port; archive lists classic and CX support and requires Ndless 3. Older legacy software; OS 4.5.0.1180 compatibility is not guaranteed. If the TI-Planet archive fetch fails, nDoom_NOT_INCLUDED.txt points to the download page. Freedoom 1 IWAD is included as open-source Doom-compatible data.
           No desktop TI-Nspire emulator, commercial Doom IWADs, proprietary BIOS, or TI OS firmware is included.
           EOF
           cat > bundle/Mods_and_Patches/README.txt <<'EOF'
