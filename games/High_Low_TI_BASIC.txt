@@ -1,0 +1,19 @@
+Define highlow()=
+Prgm
+Local secret,guess,tries
+secret:=randInt(1,100)
+tries:=0
+Disp "HIGH / LOW"
+Disp "Guess 1 to 100"
+Repeat guess=secret
+ Request "Your guess:",guess
+ tries:=tries+1
+ If guess<secret Then
+  Disp "Too low!"
+ ElseIf guess>secret Then
+  Disp "Too high!"
+ EndIf
+EndRepeat
+Disp "YOU GOT IT!"
+Disp "Attempts:",tries
+EndPrgm
