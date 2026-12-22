@@ -1,0 +1,95 @@
+name: Build TI-Nspire CX CAS bundle
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prepare folders
+        run: |
+          mkdir -p bundle/{Emulators,Homebrew_Games,Mods_and_Patches,BIOS_Firmware_Legal_Only,Instructions,Compatibility_Notes}
+      - name: Download Ndless 4.5 (OS 4.5.0.1180 support)
+        run: |
+          curl -fL --retry 3 'https://github.com/ndless-nspire/Ndless/releases/download/v4.5/ndless.zip' -o /tmp/ndless.zip
+          unzip -q /tmp/ndless.zip -d bundle/Emulators/Ndless_4.5
+      - name: Download gbc4nspire
+        run: |
+          if curl -fL --retry 3 'https://tiplanet.org/forum/modules/archives/download.php?id=1649' -o /tmp/gbc4nspire.zip; then
+            unzip -q /tmp/gbc4nspire.zip -d bundle/Emulators/gbc4nspire || cp /tmp/gbc4nspire.zip bundle/Emulators/gbc4nspire-download.zip
+          else
+            echo 'Download unavailable from source; see source URL in README.' > bundle/Emulators/gbc4nspire_DOWNLOAD_NOT_INCLUDED.txt
+          fi
+      - name: Download GBA emulator build
+        run: |
+          curl -fL --retry 3 'https://github.com/andymcca/lr-gpsp-nspire/releases/download/v0.4.1/gpsp_libretro.tns' -o bundle/Emulators/gpsp_libretro.tns
+      - name: Download licensed homebrew ROMs and test ROMs
+        run: |
+          base='https://raw.githubusercontent.com/mxmgorin/oxgbc/main/crates/web/assets'
+          curl -fL --retry 3 "$base/tobudx.gb" -o bundle/Homebrew_Games/Tobu_Tobu_Girl_Deluxe.gb
+          curl -fL --retry 3 "$base/ucity.gbc" -o bundle/Homebrew_Games/uCity.gbc
+          curl -fL --retry 3 "$base/geometrix.gbc" -o bundle/Homebrew_Games/Geometrix.gbc
+          curl -fL --retry 3 "$base/libbet.gb" -o bundle/Homebrew_Games/Libbet_and_the_Magic_Floor.gb
+          curl -fL --retry 3 "$base/dmg-acid2.gb" -o bundle/Homebrew_Games/dmg-acid2_TEST_ROM.gb
+          curl -fL --retry 3 "$base/cgb-acid2.gbc" -o bundle/Homebrew_Games/cgb-acid2_TEST_ROM.gbc
+          curl -fL --retry 3 "$base/cgb-acid-hell.gbc" -o bundle/Homebrew_Games/cgb-acid-hell_TEST_ROM.gbc
+          curl -fL --retry 3 "$base/cpu_instrs.gb" -o bundle/Homebrew_Games/cpu_instrs_TEST_ROM.gb
+      - name: Add setup, compatibility and legal-use notes
+        run: |
+          cat > bundle/Instructions/START_HERE.txt <<'EOF'
+          TI-Nspire CX CAS OS 4.5.0.1180 bundle
+          1. Read the Ndless 4.5 README before installing. Ndless 4.5 specifically adds support for OS 4.5.0.1180 on CX and CX CAS.
+          2. Install Ndless using its included official instructions and the correct calculator connection method.
+          3. Copy the gbc4nspire files to the calculator and follow the included emulator documentation. gbc4nspire requires Ndless.
+          4. gpsp_libretro.tns is a GBA emulator build. Compatibility with OS 4.5.0.1180 is not independently confirmed; treat it as experimental.
+          5. The Homebrew_Games folder contains free/open-source games and separate emulator test ROMs. Only load a ROM in an emulator for its matching system.
+          6. This package does not include commercial ROMs, proprietary BIOS files, TI OS firmware, or a calculator emulator for desktop.
+          EOF
+          cat > bundle/Compatibility_Notes/COMPATIBILITY.txt <<'EOF'
+          Confirmed: Ndless 4.5 release notes explicitly list OS 4.5.0.1180 support on CX and CX CAS.
+          gbc4nspire: TI-Nspire / CX / CAS / CX CAS Game Boy and Game Boy Color emulator; requires Ndless. Consult its included documentation.
+          gpSP: GBA emulator build from v0.4.1 release. Not confirmed against this exact OS; upstream release notes mention instability in later versions, so this older reverted build is included as experimental only.
+          No desktop TI-Nspire emulator is included; proprietary TI emulator distribution is not bundled.
+          EOF
+          cat > bundle/Mods_and_Patches/README.txt <<'EOF'
+          No commercial-game patches or copyrighted ROM modifications are redistributed here.
+          Ndless 4.5 is the homebrew-enabling runtime. Use only patches you are authorized to apply to your own legally obtained game dumps.
+          Patch source: https://www.romhacking.net/
+          Ndless source and releases: https://github.com/ndless-nspire/Ndless/releases/tag/v4.5
+          EOF
+          cat > bundle/BIOS_Firmware_Legal_Only/README.txt <<'EOF'
+          No proprietary BIOS or firmware is included. Do not download or redistribute TI OS firmware or commercial console BIOS files through this bundle.
+          The included GBA emulator v0.4.1 release notes state it has an in-built BIOS option.
+          EOF
+          cat > bundle/Homebrew_Games/ATTRIBUTION_AND_LICENSES.txt <<'EOF'
+          ROMs sourced from https://github.com/mxmgorin/oxgbc/tree/main/crates/web/assets
+          Tobu Tobu Girl Deluxe: code MIT; assets CC BY 4.0. Source: https://github.com/SimonLarsen/tobutobugirl-dx
+          uCity: GPLv3+. Source: https://github.com/AntonioND/ucity
+          Geometrix: GPLv3. Source: https://github.com/AntonioND/geometrix
+          Libbet and the Magic Floor: Zlib. Source: https://github.com/pinobatch/libbet
+          dmg-acid2, cgb-acid2, cgb-acid-hell: MIT. Sources: https://github.com/mattcurrie/dmg-acid2 ; https://github.com/mattcurrie/cgb-acid2 ; https://github.com/mattcurrie/cgb-acid-hell
+          cpu_instrs: freely distributable community test ROM; source https://github.com/retrio/gb-test-roms
+          Keep these attributions with redistributed copies.
+          EOF
+      - name: Enforce 3 GB limit and create archive
+        run: |
+          du -sh bundle
+          bytes=$(du -sb bundle | cut -f1)
+          test "$bytes" -lt 3000000000
+          cd bundle
+          zip -qr ../TI-Nspire_CX_CAS_OS_4.5.0.1180_Bundle.zip .
+          cd ..
+          zipbytes=$(stat -c%s TI-Nspire_CX_CAS_OS_4.5.0.1180_Bundle.zip)
+          echo "Archive size: $zipbytes bytes"
+          test "$zipbytes" -lt 3000000000
+          unzip -t TI-Nspire_CX_CAS_OS_4.5.0.1180_Bundle.zip
+      - name: Upload bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TI-Nspire_CX_CAS_OS_4.5.0.1180_Bundle
+          path: TI-Nspire_CX_CAS_OS_4.5.0.1180_Bundle.zip
+          if-no-files-found: error
+          retention-days: 7
