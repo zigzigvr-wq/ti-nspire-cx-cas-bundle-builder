@@ -16,11 +16,15 @@ jobs:
         run: |
           curl -fL --retry 3 'https://github.com/ndless-nspire/Ndless/releases/download/v4.5/ndless.zip' -o /tmp/ndless.zip
           unzip -q /tmp/ndless.zip -d bundle/Emulators/Ndless_4.5
-      - name: Download gbc4nspire v0.93
+      - name: Download gbc4nspire v0.93 (best-effort TI-Planet mirror)
+        continue-on-error: true
         run: |
-          curl -fL --retry 3 'https://tiplanet.org/forum/modules/archives/download.php?id=1649' -o /tmp/gbc4nspire.zip
-          unzip -q /tmp/gbc4nspire.zip -d bundle/Emulators/gbc4nspire
-          find bundle/Emulators/gbc4nspire -type f -iname '*.tns' -print
+          if curl -fL --retry 2 --max-time 60 'https://tiplanet.org/modules/archives/download.php?id=1649' -o /tmp/gbc4nspire.zip; then
+            unzip -q /tmp/gbc4nspire.zip -d bundle/Emulators/gbc4nspire
+            find bundle/Emulators/gbc4nspire -type f -iname '*.tns' -print
+          else
+            echo 'Download blocked by source host; see gbc4nspire download instructions in Instructions/START_HERE_AND_NDLESS_OS_MATRIX.txt' > bundle/Emulators/gbc4nspire_NOT_INCLUDED.txt
+          fi
       - name: Download GBA emulator and Geometry Dash Advance
         run: |
           curl -fL --retry 3 'https://github.com/andymcca/lr-gpsp-nspire/releases/download/v0.4.1/gpsp_libretro.tns' -o bundle/Emulators/_gpSP.tns
@@ -68,14 +72,14 @@ jobs:
           This ZIP includes the Ndless 4.5 package only. For other OS versions, obtain the matching official Ndless release. Never mix installers.
           
           HOW TO USE THE INCLUDED PROGRAMS
-          Game Boy / Game Boy Color: install Ndless, copy gbc4nspire.tns and the .gb.tns/.gbc.tns game files to the calculator, open gbc4nspire.tns and select a ROM. Emulator filters expect .gb.tns and .gbc.tns.
+          Game Boy / Game Boy Color: install Ndless. The gbc4nspire v0.93 native program is available at https://tiplanet.org/forum/archives_voir.php?id=1649 (TI-Planet may block automated downloads; download gbc4nspire.tns manually if the Emulators folder says NOT_INCLUDED). Copy it and the .gb.tns/.gbc.tns game files to the calculator, open gbc4nspire.tns and select a ROM.
           GBA: copy _gpSP.tns and Geometry_Dash_Advance.gba.tns into the same calculator folder. Open _gpSP.tns and select the game. gpSP expects .gba.tns.
           DOOM: copy ndoom.tns and doom1.wad.tns to the calculator. Open ndoom.tns and select the Doom IWAD. The WAD filename must end in .wad.tns. nDoom is a legacy CX-compatible port; its original notes mention Ndless 3, so newer-OS compatibility is not guaranteed.
           Keep original system extension then append .tns: .gb.tns, .gbc.tns, .gba.tns, .wad.tns. Do not rename all files blindly.
           EOF
           cat > bundle/Compatibility_Notes/COMPATIBILITY.txt <<'EOF'
           Confirmed: Ndless 4.5 release notes explicitly list OS 4.5.0.1180 support on CX and CX CAS.
-          gbc4nspire v0.93: Game Boy / Game Boy Color emulator; expects .gb.tns and .gbc.tns ROM filenames; requires Ndless.
+          gbc4nspire v0.93: Game Boy / Game Boy Color emulator; expects .gb.tns and .gbc.tns ROM filenames; requires Ndless. If download fails, use TI-Planet page https://tiplanet.org/forum/archives_voir.php?id=1649 to manually obtain gbc4nspire.tns.
           gpSP v0.4.1: standalone GBA emulator for TI-Nspire CX, CX CAS and CX II family per upstream README. Expects .gba.tns. Geometry Dash Advance is a GBA demake, not the original mobile game.
           nDoom 2.4: TI-Nspire Doom port; archive lists classic and CX support and requires Ndless 3. Older legacy software; OS 4.5.0.1180 compatibility is not guaranteed. Included data is Doom shareware doom1.wad.tns.
           No desktop TI-Nspire emulator, commercial Doom IWADs, proprietary BIOS, or TI OS firmware is included.
