@@ -16,40 +16,68 @@ jobs:
         run: |
           curl -fL --retry 3 'https://github.com/ndless-nspire/Ndless/releases/download/v4.5/ndless.zip' -o /tmp/ndless.zip
           unzip -q /tmp/ndless.zip -d bundle/Emulators/Ndless_4.5
-      - name: Download gbc4nspire
+      - name: Download gbc4nspire v0.93 (native TNS program)
         run: |
-          curl -fL --retry 3 'https://tiplanet.org/modules/archives/download.php?id=1649' -o /tmp/gbc4nspire.zip
-          unzip -q /tmp/gbc4nspire.zip -d bundle/Emulators/gbc4nspire
-      - name: Download GBA emulator build
+          curl -fL --retry 3 'https://tiplanet.org/forum/modules/archives/downloads2/1485801264/gbc4nspire.tns' -o bundle/Emulators/gbc4nspire.tns
+          test "$(stat -c%s bundle/Emulators/gbc4nspire.tns)" -gt 50000
+      - name: Download GBA emulator and Geometry Dash Advance
         run: |
-          curl -fL --retry 3 'https://github.com/andymcca/lr-gpsp-nspire/releases/download/v0.4.1/gpsp_libretro.tns' -o bundle/Emulators/gpsp_libretro.tns
+          curl -fL --retry 3 'https://github.com/andymcca/lr-gpsp-nspire/releases/download/v0.4.1/gpsp_libretro.tns' -o bundle/Emulators/_gpSP.tns
+          curl -fL --retry 3 'https://github.com/AleFunky/geometry_dash_advance/releases/download/v0.9_beta/gd_adv.gba' -o bundle/Homebrew_Games/Geometry_Dash_Advance.gba.tns
+      - name: Download nDoom 2.4 and Doom shareware data
+        run: |
+          curl -fL --retry 3 'https://tiplanet.org/forum/archives/zipview.php?id=3889&zipFileID=3' -o bundle/Emulators/ndoom.tns
+          curl -fL --retry 3 'https://tiplanet.org/forum/archives/zipview.php?id=3889&zipFileID=5' -o bundle/Homebrew_Games/doom1.wad.tns
+          test "$(stat -c%s bundle/Emulators/ndoom.tns)" -gt 100000
+          test "$(stat -c%s bundle/Homebrew_Games/doom1.wad.tns)" -gt 1000000
       - name: Download licensed homebrew ROMs and test ROMs
         run: |
           base='https://raw.githubusercontent.com/mxmgorin/oxgbc/main/crates/web/assets'
-          curl -fL --retry 3 "$base/tobudx.gb" -o bundle/Homebrew_Games/Tobu_Tobu_Girl_Deluxe.gb
-          curl -fL --retry 3 "$base/ucity.gbc" -o bundle/Homebrew_Games/uCity.gbc
-          curl -fL --retry 3 "$base/geometrix.gbc" -o bundle/Homebrew_Games/Geometrix.gbc
-          curl -fL --retry 3 "$base/libbet.gb" -o bundle/Homebrew_Games/Libbet_and_the_Magic_Floor.gb
-          curl -fL --retry 3 "$base/dmg-acid2.gb" -o bundle/Homebrew_Games/dmg-acid2_TEST_ROM.gb
-          curl -fL --retry 3 "$base/cgb-acid2.gbc" -o bundle/Homebrew_Games/cgb-acid2_TEST_ROM.gbc
-          curl -fL --retry 3 "$base/cgb-acid-hell.gbc" -o bundle/Homebrew_Games/cgb-acid-hell_TEST_ROM.gbc
-          curl -fL --retry 3 "$base/cpu_instrs.gb" -o bundle/Homebrew_Games/cpu_instrs_TEST_ROM.gb
+          curl -fL --retry 3 "$base/tobudx.gb" -o bundle/Homebrew_Games/Tobu_Tobu_Girl_Deluxe.gb.tns
+          curl -fL --retry 3 "$base/ucity.gbc" -o bundle/Homebrew_Games/uCity.gbc.tns
+          curl -fL --retry 3 "$base/geometrix.gbc" -o bundle/Homebrew_Games/Geometrix.gbc.tns
+          curl -fL --retry 3 "$base/libbet.gb" -o bundle/Homebrew_Games/Libbet_and_the_Magic_Floor.gb.tns
+          curl -fL --retry 3 "$base/dmg-acid2.gb" -o bundle/Homebrew_Games/dmg-acid2_TEST_ROM.gb.tns
+          curl -fL --retry 3 "$base/cgb-acid2.gbc" -o bundle/Homebrew_Games/cgb-acid2_TEST_ROM.gbc.tns
+          curl -fL --retry 3 "$base/cgb-acid-hell.gbc" -o bundle/Homebrew_Games/cgb-acid-hell_TEST_ROM.gbc.tns
+          curl -fL --retry 3 "$base/cpu_instrs.gb" -o bundle/Homebrew_Games/cpu_instrs_TEST_ROM.gb.tns
       - name: Add setup, compatibility and legal-use notes
         run: |
-          cat > bundle/Instructions/START_HERE.txt <<'EOF'
-          TI-Nspire CX CAS OS 4.5.0.1180 bundle
-          1. Read the Ndless 4.5 README before installing. Ndless 4.5 specifically adds support for OS 4.5.0.1180 on CX and CX CAS.
-          2. Install Ndless using its included official instructions and the correct calculator connection method.
-          3. Copy the gbc4nspire files to the calculator and follow the included emulator documentation. gbc4nspire requires Ndless.
-          4. gpsp_libretro.tns is a GBA emulator build. Compatibility with OS 4.5.0.1180 is not independently confirmed; treat it as experimental.
-          5. The Homebrew_Games folder contains free/open-source games and separate emulator test ROMs. Only load a ROM in an emulator for its matching system.
-          6. This package does not include commercial ROMs, proprietary BIOS files, TI OS firmware, or a calculator emulator for desktop.
+          cat > bundle/Instructions/START_HERE_AND_NDLESS_OS_MATRIX.txt <<'EOF'
+          TI-NSPIRE CX / CX CAS - INSTALLATION GUIDE
+          Target calculator: TI-Nspire CX CAS, OS 4.5.0.1180.
+          Check OS/model: Home > 5 (Settings) > 4 (Status).
+          
+          YOUR MODEL: CX CAS, OS 4.5.0.1180
+          Use Ndless 4.5 from Emulators/Ndless_4.5. Official v4.5 release notes explicitly add OS 4.5.0.1180 support on CX and CX CAS.
+          Copy ndless_installer_4.5.0.tns, ndless_resources.tns and (recommended for file associations) ndless.cfg.tns into a top-level calculator folder named ndless. Open ndless_installer_4.5.0.tns and wait for the success message. Do NOT use 4.5.3/4.5.4/4.5.5 installers on OS 4.5.0.1180.
+          
+          NDLESS INSTALLER OS / MODEL QUICK MATRIX (official Ndless README/release notes)
+          OS 4.5.0.1180: CX and CX CAS. Ndless 4.5 release v4.5; ndless_installer_4.5.0.tns + ndless_resources.tns.
+          OS 4.5.3.14 or 4.5.4.48: CX and CX CAS. ndless_installer_4.5.3-4.5.4.tns + resources.
+          OS 4.5.5.79: CX and CX CAS. ndless_installer_4.5.5-6.2.0-6.4.0.tns + resources; installer asks for boot1 selection.
+          OS 5.2.0.771 or 5.3.0.564: CX II, CX II-T, CX II CAS. ndless_installer_5.2.0-5.3.0.tns + resources.
+          OS 6.2.0.333 or 6.4.0.74: CX II, CX II-T, CX II CAS. ndless_installer_4.5.5-6.2.0-6.4.0.tns + resources.
+          OS 4.4.0.532: CX and CX CAS. ndless_installer_4.4.0.tns + resources.
+          OS 4.2.0.532: CX and CX CAS. matching CX or CAS-CX 4.2.0 installer variant + resources.
+          OS 4.0.3.93: CX and CX CAS. matching CX or CAS-CX 4.0.3 installer variant + resources.
+          OS 3.9.1.38: CX and CX CAS. ndless_installer_3.9.1.tns + resources.
+          OS 3.9.0.463: classic Clickpad/Touchpad models only (CAS and non-CAS). CX/CX CAS use 3.9.1 instead.
+          OS 3.6: older classic models only; legacy ndless_installer.tns + resources.
+          This ZIP includes the Ndless 4.5 package only. For other OS versions, obtain the matching official Ndless release. Never mix installers.
+          
+          HOW TO USE THE INCLUDED PROGRAMS
+          Game Boy / Game Boy Color: install Ndless, copy gbc4nspire.tns and the .gb.tns/.gbc.tns game files to the calculator, open gbc4nspire.tns and select a ROM. Emulator filters expect .gb.tns and .gbc.tns.
+          GBA: copy _gpSP.tns and Geometry_Dash_Advance.gba.tns into the same calculator folder. Open _gpSP.tns and select the game. gpSP expects .gba.tns.
+          DOOM: copy ndoom.tns and doom1.wad.tns to the calculator. Open ndoom.tns and select the Doom IWAD. The WAD filename must end in .wad.tns. nDoom is a legacy CX-compatible port; its original notes mention Ndless 3, so newer-OS compatibility is not guaranteed.
+          Keep original system extension then append .tns: .gb.tns, .gbc.tns, .gba.tns, .wad.tns. Do not rename all files blindly.
           EOF
           cat > bundle/Compatibility_Notes/COMPATIBILITY.txt <<'EOF'
           Confirmed: Ndless 4.5 release notes explicitly list OS 4.5.0.1180 support on CX and CX CAS.
-          gbc4nspire: TI-Nspire / CX / CAS / CX CAS Game Boy and Game Boy Color emulator; requires Ndless. Consult its included documentation.
-          gpSP: GBA emulator build from v0.4.1 release. Not confirmed against this exact OS; upstream release notes mention instability in later versions, so this older reverted build is included as experimental only.
-          No desktop TI-Nspire emulator is included; proprietary TI emulator distribution is not bundled.
+          gbc4nspire v0.93: Game Boy / Game Boy Color emulator; expects .gb.tns and .gbc.tns ROM filenames; requires Ndless.
+          gpSP v0.4.1: standalone GBA emulator for TI-Nspire CX, CX CAS and CX II family per upstream README. Expects .gba.tns. Geometry Dash Advance is a GBA demake, not the original mobile game.
+          nDoom 2.4: TI-Nspire Doom port; archive lists classic and CX support and requires Ndless 3. Older legacy software; OS 4.5.0.1180 compatibility is not guaranteed. Included data is Doom shareware doom1.wad.tns.
+          No desktop TI-Nspire emulator, commercial Doom IWADs, proprietary BIOS, or TI OS firmware is included.
           EOF
           cat > bundle/Mods_and_Patches/README.txt <<'EOF'
           No commercial-game patches or copyrighted ROM modifications are redistributed here.
@@ -69,6 +97,9 @@ jobs:
           Libbet and the Magic Floor: Zlib. Source: https://github.com/pinobatch/libbet
           dmg-acid2, cgb-acid2, cgb-acid-hell: MIT. Sources: https://github.com/mattcurrie/dmg-acid2 ; https://github.com/mattcurrie/cgb-acid2 ; https://github.com/mattcurrie/cgb-acid-hell
           cpu_instrs: freely distributable community test ROM; source https://github.com/retrio/gb-test-roms
+          Geometry Dash Advance: project repository declares MIT. Source: https://github.com/AleFunky/geometry_dash_advance
+          nDoom 2.4: GPL v2. Source archive: https://tiplanet.org/forum/archives_voir.php?id=3889
+          Doom data included is shareware doom1.wad.tns from that public archive, not a registered/commercial Doom IWAD.
           Keep these attributions with redistributed copies.
           EOF
       - name: Enforce 3 GB limit and create archive
