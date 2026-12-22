@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -151,3 +151,14 @@ jobs:
           path: TI-Nspire_CX_CAS_OS_4.5.0.1180_Bundle.zip
           if-no-files-found: error
           retention-days: 7
+      - name: Publish public GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release upload v1.0.0 TI-Nspire_CX_CAS_OS_4.5.0.1180_Bundle.zip --clobber
+          else
+            gh release create v1.0.0 TI-Nspire_CX_CAS_OS_4.5.0.1180_Bundle.zip \
+              --title "TI-Nspire CX CAS OS 4.5.0.1180 Bundle v1.0.0" \
+              --notes "Public homebrew bundle for TI-Nspire CX/CX CAS OS 4.5.0.1180. Includes Ndless 4.5, licensed homebrew, emulator components where downloadable, original TI-BASIC text games, compatibility notes, and legal download links. Some emulator downloads remain unavailable from their upstream mirrors; see included NOT_INCLUDED notes."
+          fi
