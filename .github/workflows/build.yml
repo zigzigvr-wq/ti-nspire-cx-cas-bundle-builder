@@ -16,20 +16,21 @@ jobs:
         run: |
           curl -fL --retry 3 'https://github.com/ndless-nspire/Ndless/releases/download/v4.5/ndless.zip' -o /tmp/ndless.zip
           unzip -q /tmp/ndless.zip -d bundle/Emulators/Ndless_4.5
-      - name: Download gbc4nspire v0.93 (native TNS program)
+      - name: Download gbc4nspire v0.93
         run: |
-          curl -fL --retry 3 -e 'https://tiplanet.org/forum/archives_voir.php?id=1649' 'https://tiplanet.org/modules/archives/download.php?id=1649' -o bundle/Emulators/gbc4nspire.tns
-          test "$(stat -c%s bundle/Emulators/gbc4nspire.tns)" -gt 50000
+          curl -fL --retry 3 'https://tiplanet.org/forum/modules/archives/download.php?id=1649' -o /tmp/gbc4nspire.zip
+          unzip -q /tmp/gbc4nspire.zip -d bundle/Emulators/gbc4nspire
+          find bundle/Emulators/gbc4nspire -type f -iname '*.tns' -print
       - name: Download GBA emulator and Geometry Dash Advance
         run: |
           curl -fL --retry 3 'https://github.com/andymcca/lr-gpsp-nspire/releases/download/v0.4.1/gpsp_libretro.tns' -o bundle/Emulators/_gpSP.tns
           curl -fL --retry 3 'https://github.com/AleFunky/geometry_dash_advance/releases/download/v0.9_beta/gd_adv.gba' -o bundle/Homebrew_Games/Geometry_Dash_Advance.gba.tns
       - name: Download nDoom 2.4 and Doom shareware data
         run: |
-          curl -fL --retry 3 'https://tiplanet.org/forum/archives/zipview.php?id=3889&zipFileID=3' -o bundle/Emulators/ndoom.tns
-          curl -fL --retry 3 'https://tiplanet.org/forum/archives/zipview.php?id=3889&zipFileID=5' -o bundle/Homebrew_Games/doom1.wad.tns
-          test "$(stat -c%s bundle/Emulators/ndoom.tns)" -gt 100000
-          test "$(stat -c%s bundle/Homebrew_Games/doom1.wad.tns)" -gt 1000000
+          curl -fL --retry 3 'https://tiplanet.org/forum/modules/archives/download.php?id=3889' -o /tmp/ndoom.zip
+          unzip -q /tmp/ndoom.zip -d /tmp/ndoom
+          cp /tmp/ndoom/ndoom2/ndoom.tns bundle/Emulators/ndoom.tns
+          cp /tmp/ndoom/ndoom2/nspire_wad/doom1.wad.tns bundle/Homebrew_Games/doom1.wad.tns
       - name: Download licensed homebrew ROMs and test ROMs
         run: |
           base='https://raw.githubusercontent.com/mxmgorin/oxgbc/main/crates/web/assets'
