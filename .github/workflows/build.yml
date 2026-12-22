@@ -16,17 +16,22 @@ jobs:
           mkdir -p bundle/{Emulators,Homebrew_Games,Mods_and_Patches,BIOS_Firmware_Legal_Only,Instructions,Compatibility_Notes}
       - name: Add original TI-BASIC text games and extra-game links
         run: |
-          mkdir -p bundle/Homebrew_Games/Text_Games bundle/Instructions
-          cp games/TI_Nspire_Roulette_BASIC.txt bundle/Homebrew_Games/Text_Games/
-          cp games/Lost_Signal_Text_Adventure_BASIC.txt bundle/Homebrew_Games/Text_Games/
+          mkdir -p bundle/Homebrew_Games/Text_Games bundle/Instructions bundle/Personal_ROMs_You_Own
+          cp games/*.txt bundle/Homebrew_Games/Text_Games/
+          cat > bundle/Personal_ROMs_You_Own/README.txt <<'EOF'
+          Place only game ROM backups that you are legally entitled to use here.
+          Commercial Pokémon and Grand Theft Auto: Advance ROMs are not included.
+          Keep the correct extension and use an emulator compatible with that system.
+          The bundle builder deliberately does not download or redistribute commercial ROMs.
+          EOF
           cp games/MORE_GAMES_DOWNLOADS.txt bundle/Instructions/
           cat > bundle/Homebrew_Games/Text_Games/README.txt <<'EOF'
           These are original TI-BASIC source examples, not ready-made .tns files.
-          Create a Calculator document, add a Program with the matching name,
-          paste the source, and run it. Roulette is a no-money single-number
-          wheel simulation. Lost Signal is an original short text adventure.
-          Optional third-party game downloads and E.T. notes are in
-          Instructions/MORE_GAMES_DOWNLOADS.txt.
+          Create a Calculator document, add a Program using the name shown after
+          Define (remove the parentheses and equals sign), paste the source,
+          and run it. Games: roulette, lostsignal, highlow, quizquest, dungeon,
+          mathsprint. Roulette uses no real money. All games are original text
+          games. Optional third-party titles are listed in Instructions.
           EOF
       - name: Download Ndless 4.5 (OS 4.5.0.1180 support)
         run: |
@@ -132,17 +137,17 @@ jobs:
           Doom data included is shareware doom1.wad.tns from that public archive, not a registered/commercial Doom IWAD.
           Keep these attributions with redistributed copies.
           EOF
-      - name: Enforce 3 GB limit and create archive
+      - name: Enforce 50 MB hard limit and create archive
         run: |
           du -sh bundle
           bytes=$(du -sb bundle | cut -f1)
-          test "$bytes" -lt 3000000000
+          test "$bytes" -lt 50000000
           cd bundle
           zip -qr ../TI-Nspire_CX_CAS_OS_4.5.0.1180_Bundle.zip .
           cd ..
           zipbytes=$(stat -c%s TI-Nspire_CX_CAS_OS_4.5.0.1180_Bundle.zip)
-          echo "Archive size: $zipbytes bytes"
-          test "$zipbytes" -lt 3000000000
+          echo "Archive size: $zipbytes bytes (hard cap: 50000000)"
+          test "$zipbytes" -lt 50000000
           unzip -t TI-Nspire_CX_CAS_OS_4.5.0.1180_Bundle.zip
       - name: Upload bundle artifact
         uses: actions/upload-artifact@v4
