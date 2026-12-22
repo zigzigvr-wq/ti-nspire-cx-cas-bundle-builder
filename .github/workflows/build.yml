@@ -195,6 +195,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: TI-Nspire_CX_CAS_OS_4.5.0.1180_Bundle
-          path: TI-Nspire_CX_CAS_OS_4.5.0.1180_Bundle.zip
+          path: bundle/
           if-no-files-found: error
           retention-days: 7
