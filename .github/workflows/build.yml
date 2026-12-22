@@ -9,6 +9,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
       - name: Prepare folders
         run: |
           mkdir -p bundle/{Emulators,Homebrew_Games,Mods_and_Patches,BIOS_Firmware_Legal_Only,Instructions,Compatibility_Notes}
