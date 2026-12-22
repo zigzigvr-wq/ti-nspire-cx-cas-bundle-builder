@@ -18,11 +18,8 @@ jobs:
           unzip -q /tmp/ndless.zip -d bundle/Emulators/Ndless_4.5
       - name: Download gbc4nspire
         run: |
-          if curl -fL --retry 3 'https://tiplanet.org/forum/modules/archives/download.php?id=1649' -o /tmp/gbc4nspire.zip; then
-            unzip -q /tmp/gbc4nspire.zip -d bundle/Emulators/gbc4nspire || cp /tmp/gbc4nspire.zip bundle/Emulators/gbc4nspire-download.zip
-          else
-            echo 'Download unavailable from source; see source URL in README.' > bundle/Emulators/gbc4nspire_DOWNLOAD_NOT_INCLUDED.txt
-          fi
+          curl -fL --retry 3 'https://tiplanet.org/modules/archives/download.php?id=1649' -o /tmp/gbc4nspire.zip
+          unzip -q /tmp/gbc4nspire.zip -d bundle/Emulators/gbc4nspire
       - name: Download GBA emulator build
         run: |
           curl -fL --retry 3 'https://github.com/andymcca/lr-gpsp-nspire/releases/download/v0.4.1/gpsp_libretro.tns' -o bundle/Emulators/gpsp_libretro.tns
