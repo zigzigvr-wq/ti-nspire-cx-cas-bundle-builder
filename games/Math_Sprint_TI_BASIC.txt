@@ -1,0 +1,20 @@
+Define mathsprint()=
+Prgm
+Local i,a,b,ans,score
+score:=0
+Disp "MATH SPRINT"
+Disp "Solve 5 sums!"
+For i,1,5
+ a:=randInt(2,12)
+ b:=randInt(2,12)
+ Disp a," x ",b
+ Request "Answer:",ans
+ If ans=a*b Then
+  score:=score+1
+  Disp "Correct!"
+ Else
+  Disp "Wrong. It was",a*b
+ EndIf
+EndFor
+Disp "FINAL SCORE:",score,"/5"
+EndPrgm
