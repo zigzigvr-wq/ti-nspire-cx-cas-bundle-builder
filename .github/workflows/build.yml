@@ -12,6 +12,69 @@ jobs:
       - name: Prepare folders
         run: |
           mkdir -p bundle/{Emulators,Homebrew_Games,Mods_and_Patches,BIOS_Firmware_Legal_Only,Instructions,Compatibility_Notes}
+      - name: Add original TI-BASIC text games
+        run: |
+          mkdir -p bundle/Homebrew_Games/Text_Games
+          cat > bundle/Homebrew_Games/Text_Games/Roulette_BASIC_Source.txt <<'EOF'
+          Define roulette()=
+          Prgm
+            Local bet,pick,spin
+            Request "BET (1-100): ",bet
+            Request "PICK 0-36: ",pick
+            If bet<1 or bet>100 or pick<0 or pick>36 Then
+              Disp "INVALID INPUT"
+            Else
+              spin:=randInt(0,36)
+              Disp "WHEEL:",spin
+              If pick=spin Then
+                Disp "JACKPOT!"
+                Disp "TOTAL RETURN:",bet*36
+              Else
+                Disp "NO WIN THIS TIME"
+              EndIf
+            EndIf
+          EndPrgm
+          EOF
+          cat > bundle/Homebrew_Games/Text_Games/Lost_Signal_Adventure_BASIC_Source.txt <<'EOF'
+          Define lostsignal()=
+          Prgm
+            Local fuel,parts,choice
+            fuel:=5
+            parts:=0
+            Disp "LOST SIGNAL"
+            Disp "Find 3 radio parts."
+            While fuel>0 and parts<3
+              Disp "FUEL:",fuel
+              Disp "PARTS:",parts
+              Request "1=SEARCH 2=REST: ",choice
+              If choice=1 Then
+                parts:=parts+1
+                fuel:=fuel-1
+                Disp "You find a radio part."
+              Else
+                If choice=2 Then
+                  fuel:=fuel-1
+                  Disp "You wait."
+                Else
+                  Disp "Choose 1 or 2."
+                EndIf
+              EndIf
+            EndWhile
+            If parts=3 Then
+              Disp "BEACON REPAIRED!"
+              Disp "RESCUE SIGNAL SENT."
+            Else
+              Disp "FUEL EMPTY."
+              Disp "MISSION FAILED."
+            EndIf
+          EndPrgm
+          EOF
+          cat > bundle/Homebrew_Games/Text_Games/README.txt <<'EOF'
+          These are original TI-BASIC source examples, not ready-made .tns files.
+          Create a Calculator document, add a Program with the matching name,
+          paste the source, and run it. Roulette is a no-money single-number
+          wheel simulation. Lost Signal is an original short text adventure.
+          EOF
       - name: Download Ndless 4.5 (OS 4.5.0.1180 support)
         run: |
           curl -fL --retry 3 'https://github.com/ndless-nspire/Ndless/releases/download/v4.5/ndless.zip' -o /tmp/ndless.zip
