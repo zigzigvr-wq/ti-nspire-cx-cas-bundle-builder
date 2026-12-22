@@ -1,0 +1,31 @@
+OPTIONAL TI-NSPIRE CX / CX CAS GAMES - MANUAL DOWNLOADS
+
+These are links to the original publishers/archive pages. They are NOT bundled here because their individual redistribution permissions are not stated clearly. Download them yourself, inspect the included README/license, and only add files you are allowed to use.
+
+LARGER GAME COLLECTION
+NumPlay (creator's releases): https://github.com/Mason363/NumPlay/releases
+Project page: https://github.com/Mason363/NumPlay
+The project advertises a large multi-game collection for TI-Nspire CX/CX II with Ndless. Its TI-Nspire build is marked beta; read its calculator-specific instructions and compatibility notes before installing. The collection contains fan recreations of copyrighted games; use the creator's official distribution and do not rehost its files in this bundle.
+
+TEXT / CLASSIC GAMES FROM TICALC.ORG
+Roulette (TI-Nspire BASIC archive): https://ticalc.org/pub/nspire/basic/games/roulette.zip
+Slotmachine (TI-Nspire BASIC archive): https://ticalc.org/pub/nspire/basic/games/slots.zip
+Submachine 0 (text-adventure recreation): https://ticalc.org/pub/nspire/basic/games/submachine0.zip
+Hangman DX (Lua; includes several modes): https://ticalc.org/pub/nspire/lua/games/hangman_dx.zip
+FreeCell (Lua): https://ticalc.org/pub/nspire/lua/games/freecell.zip
+Gravity Guy (Lua; CX/CX CAS only per archive description): https://ticalc.org/pub/nspire/lua/games/gravityguy.zip
+Snake (Lua): https://ticalc.org/pub/nspire/lua/games/snake.zip
+Tetris (Lua): https://ticalc.org/pub/nspire/lua/games/titris.zip
+Minesweeper (Lua): https://ticalc.org/pub/nspire/lua/games/minesweeperv2.zip
+Pong (Lua): https://ticalc.org/pub/nspire/lua/games/pong.zip
+Solitaire (Lua): https://ticalc.org/pub/nspire/lua/games/solitaire.zip
+
+After downloading a ZIP, extract it on a computer. Read the included instructions, then copy the calculator's .tns document(s) to the calculator. Do not copy the ZIP itself unless the program specifically asks for it. Lua games are calculator documents, not ordinary .lua files.
+
+ABOUT E.T.
+If you mean the original Atari 2600 E.T. the Extra-Terrestrial game, it is a commercial copyrighted ROM and is not included or linked to an unauthorized ROM download. Use a dump made from a cartridge you own, subject to your local law and the emulator's requirements. If you meant a different TI-Nspire E.T. text game, add its exact title or creator link so it can be identified correctly.
+
+NOTES
+- Ticalc.org is a third-party archive. Check each file's own README and author's terms.
+- A file being downloadable does not automatically grant permission to redistribute it in a public GitHub release.
+- This bundle targets TI-Nspire CX CAS OS 4.5.0.1180. Games may have their own Ndless, OS, or model requirements.
