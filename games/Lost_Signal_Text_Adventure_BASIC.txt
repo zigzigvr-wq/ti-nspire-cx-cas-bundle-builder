@@ -1,0 +1,41 @@
+LOST SIGNAL - ORIGINAL TEXT ADVENTURE (TI-BASIC SOURCE)
+========================================================
+Original, non-commercial mini adventure. Source text only: create a
+Calculator document, add a Program named lostsignal, paste and run.
+
+Define lostsignal()=
+Prgm
+  Local fuel,parts,choice
+  fuel:=5
+  parts:=0
+  Disp "LOST SIGNAL"
+  Disp "Find 3 radio parts."
+  Disp "Return to the beacon."
+  While fuel>0 and parts<3
+    Disp "FUEL:",fuel
+    Disp "PARTS:",parts
+    Request "1=SEARCH 2=REST: ",choice
+    If choice=1 Then
+      parts:=parts+1
+      fuel:=fuel-1
+      Disp "You find a radio part."
+    Else
+      If choice=2 Then
+        fuel:=fuel-1
+        Disp "You wait. Fuel runs low."
+      Else
+        Disp "Choose 1 or 2."
+      EndIf
+    EndIf
+  EndWhile
+  If parts=3 Then
+    Disp "BEACON REPAIRED!"
+    Disp "RESCUE SIGNAL SENT."
+  Else
+    Disp "FUEL EMPTY."
+    Disp "MISSION FAILED."
+  EndIf
+EndPrgm
+
+This is a simple starter adventure, not an E.T. game or a copy of any
+copyrighted character, story, or commercial ROM.
