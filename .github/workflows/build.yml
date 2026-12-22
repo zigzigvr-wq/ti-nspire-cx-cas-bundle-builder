@@ -18,7 +18,7 @@ jobs:
           unzip -q /tmp/ndless.zip -d bundle/Emulators/Ndless_4.5
       - name: Download gbc4nspire v0.93 (native TNS program)
         run: |
-          curl -fL --retry 3 'https://tiplanet.org/forum/modules/archives/downloads2/1485801264/gbc4nspire.tns' -o bundle/Emulators/gbc4nspire.tns
+          curl -fL --retry 3 -e 'https://tiplanet.org/forum/archives_voir.php?id=1649' 'https://tiplanet.org/modules/archives/download.php?id=1649' -o bundle/Emulators/gbc4nspire.tns
           test "$(stat -c%s bundle/Emulators/gbc4nspire.tns)" -gt 50000
       - name: Download GBA emulator and Geometry Dash Advance
         run: |
